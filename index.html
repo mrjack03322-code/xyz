@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE GADGETS | Premium Tech Store</title>
+    <style>
+        /* Premium Luxury Theme Colors */
+        :root {
+            --bg-dark: #0b0c10;
+            --card-bg: #1f2833;
+            --gold: #c5a880;
+            --gold-hover: #e5c494;
+            --text-light: #ffffff;
+            --text-gray: #c5c6c7;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; }
+
+        /* Header & Navigation */
+        header { 
+            background: rgba(11, 12, 16, 0.95); 
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+            padding: 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        .logo { font-size: 24px; font-weight: bold; color: var(--gold); letter-spacing: 2px; }
+
+        /* Three-Line Menu Button */
+        .menu-btn { font-size: 28px; background: none; border: none; color: var(--gold); cursor: pointer; display: block; }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: fixed; top: 0; right: -300px; width: 300px; height: 100%;
+            background: var(--bg-dark); border-left: 1px solid rgba(197, 168, 128, 0.3);
+            box-shadow: -5px 0 15px rgba(0,0,0,0.5); z-index: 2000;
+            transition: right 0.4s ease; padding: 40px 20px;
+        }
+        .sidebar.active { right: 0; }
+        .close-btn { font-size: 30px; background: none; border: none; color: var(--text-gray); cursor: pointer; float: right; margin-bottom: 30px; }
+        .sidebar h3 { color: var(--gold); margin-bottom: 20px; font-size: 20px; letter-spacing: 1px; clear: both; }
+        .sidebar ul { list-style: none; }
+        .sidebar ul li { margin: 15px 0; }
+        .sidebar ul li a { color: var(--text-light); text-decoration: none; font-size: 18px; display: block; transition: 0.3s; cursor: pointer; }
+        .sidebar ul li a:hover { color: var(--gold); padding-left: 10px; }
+
+        /* Hero Luxury Banner */
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(11,12,16,1)), url('https://images.unsplash.com/photo-1605787020600-b9ebd5df1d07?w=1600') no-repeat center center/cover; 
+            height: 400px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; 
+        }
+        .hero h2 { font-size: 42px; color: var(--text-light); margin-bottom: 10px; letter-spacing: 3px; }
+        .hero p { font-size: 18px; color: var(--gold); font-weight: 300; }
+
+        /* Store Section */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .section-title { text-align: center; margin-bottom: 40px; font-size: 32px; color: var(--gold); letter-spacing: 2px; }
+        
+        /* Products Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        
+        /* Premium Luxury Product Card */
+        .card { 
+            background: var(--card-bg); border-radius: 15px; overflow: hidden; 
+            border: 1px solid rgba(255,255,255,0.05); transition: all 0.4s ease; 
+            display: flex; flex-direction: column; justify-content: space-between; 
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 10px 20px rgba(197, 168, 128, 0.1); }
+        .card-img-box { width: 100%; height: 280px; overflow: hidden; background: #000; }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card:hover img { transform: scale(1.08); }
+        
+        .card-content { padding: 25px; text-align: center; }
+        .card-category { font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; }
+        .card-title { font-size: 20px; margin-bottom: 10px; font-weight: 600; color: #fff; }
+        .card-price { font-size: 18px; color: var(--gold); font-weight: bold; margin-bottom: 20px; }
+        
+        /* Buy Button */
+        .btn-buy { 
+            display: inline-block; background: transparent; color: var(--gold); 
+            border: 2px solid var(--gold); padding: 12px 28px; text-decoration: none; 
+            border-radius: 30px; font-weight: bold; transition: all 0.3s ease; width: 100%;
+        }
+        .btn-buy:hover { background: var(--gold); color: var(--bg-dark); }
+
+        /* Backdrop Layer */
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1500; display: none; }
+        .overlay.active { display: block; }
+
+        footer { background: #050507; text-align: center; padding: 30px; border-top: 1px solid rgba(197, 168, 128, 0.1); margin-top: 60px; color: var(--text-gray); font-size: 14px; }
+        footer span { color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">LUXE GADGETS</div>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </header>
+
+    <div class="overlay" onclick="toggleMenu()"></div>
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" onclick="toggleMenu()">×</button>
+        <h3>CATEGORIES</h3>
+        <ul>
+            <li><a onclick="filterProducts('all')">✨ Show All Luxury</a></li>
+            <li><a onclick="filterProducts('iphone')">📱 iPhones</a></li>
+            <li><a onclick="filterProducts('android')">🤖 Android Phones</a></li>
+            <li><a onclick="filterProducts('watch')">⌚ Luxury Watches</a></li>
+            <li><a onclick="filterProducts('airbuds')">🎵 Premium Airbuds</a></li>
+            <li><a onclick="filterProducts('headphones')">🎧 Headphones</a></li>
+            <li><a onclick="filterProducts('accessories')">🔌 Mobile Accessories</a></li>
+        </ul>
+    </div>
+
+    <div class="hero">
+        <h2>Define Your Style</h2>
+        <p>Experience Innovation Wrapped in Luxury</p>
+    </div>
+
+    <div class="container">
+        <h3 class="section-title" id="store-heading">Our Exclusive Collection</h3>
+        
+        <div class="products-grid" id="products-container">
+            
+            <div class="card" data-category="iphone">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500" alt="iPhone 15 Pro Max"></div>
+                <div class="card-content">
+                    <p class="card-category">iPhone</p>
+                    <h4 class="card-title">iPhone 15 Pro Max Titanium</h4>
+                    <p class="card-price">Rs. 465,000</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20iPhone%2015%20Pro%20Max" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="card" data-category="iphone">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1673847401561-fcd75a7888c5?w=500" alt="iPhone 14 Pro"></div>
+                <div class="card-content">
+                    <p class="card-category">iPhone</p>
+                    <h4 class="card-title">iPhone 14 Pro Deep Purple</h4>
+                    <p class="card-price">Rs. 385,000</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20iPhone%2014%20Pro" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="card" data-category="android">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500" alt="Samsung S24 Ultra"></div>
+                <div class="card-content">
+                    <p class="card-category">Android</p>
+                    <h4 class="card-title">Samsung Galaxy S24 Ultra</h4>
+                    <p class="card-price">Rs. 399,000</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20Samsung%20S24%20Ultra" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="card" data-category="android">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500" alt="Google Pixel 8 Pro"></div>
+                <div class="card-content">
+                    <p class="card-category">Android</p>
+                    <h4 class="card-title">Google Pixel 8 Pro</h4>
+                    <p class="card-price">Rs. 245,000</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20Google%20Pixel%208%20Pro" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="card" data-category="watch">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500" alt="Luxury Smart Watch"></div>
+                <div class="card-content">
+                    <p class="card-category">Luxury Watches</p>
+                    <h4 class="card-title">Luxe Edition Smart Watch</h4>
+                    <p class="card-price">Rs. 14,500</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20Luxe%20Smart%20Watch" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="card" data-category="watch">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=500" alt="Classic Gold Watch"></div>
+                <div class="card-content">
+                    <p class="card-category">Luxury Watches</p>
+                    <h4 class="card-title">Chrono Metallic Smartwatch</h4>
+                    <p class="card-price">Rs. 19,000</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20Chrono%20Metallic%20Watch" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="card" data-category="airbuds">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1608156639585-b3a032ef9689?w=500" alt="Premium Airbuds"></div>
+                <div class="card-content">
+                    <p class="card-category">Premium Airbuds</p>
+                    <h4 class="card-title">Luxe Sound Pro Wireless</h4>
+                    <p class="card-price">Rs. 8,900</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20Luxe%20Sound%20Pro" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="card" data-category="airbuds">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500" alt="Black Airbuds"></div>
+                <div class="card-content">
+                    <p class="card-category">Premium Airbuds</p>
+                    <h4 class="card-title">AeroPod Noir Edition</h4>
+                    <p class="card-price">Rs. 6,500</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20AeroPod%20Noir" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="card" data-category="headphones">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500" alt="Headphones"></div>
+                <div class="card-content">
+                    <p class="card-category">Headphones</p>
+                    <h4 class="card-title">ANC Luxury Studio Headphone</h4>
+                    <p class="card-price">Rs. 24,500</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20ANC%20Luxury%20Headphone" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="card" data-category="headphones">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Golden Headphones"></div>
+                <div class="card-content">
+                    <p class="card-category">Headphones</p>
+                    <h4 class="card-title">Signature Gold Headset</h4>
+                    <p class="card-price">Rs. 32,000</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20Signature%20Gold%20Headset" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="card" data-category="accessories">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1622445262465-2481c4574875?w=500" alt="Wireless Charger"></div>
+                <div class="card-content">
+                    <p class="card-category">Mobile Accessories</p>
+                    <h4 class="card-title">MagSafe Luxury Wireless Pad</h4>
+                    <p class="card-price">Rs. 4,500</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20MagSafe%20Wireless%20Pad" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="card" data-category="accessories">
+                <div class="card-img-box"><img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500" alt="Phone Case"></div>
+                <div class="card-content">
+                    <p class="card-category">Mobile Accessories</p>
+                    <h4 class="card-title">Carbon Fiber Armor Case</h4>
+                    <p class="card-price">Rs. 2,800</p>
+                    <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20buy%20Carbon%20Fiber%20Case" class="btn-buy" target="_blank">Inquire via WhatsApp</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 LUXE GADGETS. Crafted For Excellence by <span>Your Brand</span></p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+        }
+
+        function filterProducts(category) {
+            const cards = document.querySelectorAll('.card');
+            const heading = document.getElementById('store-heading');
+            
+            toggleMenu();
+
+            if(category === 'all') {
+                heading.innerText = "Our Exclusive Collection";
+            } else {
+                heading.innerText = category.toUpperCase() + " COLLECTION";
+            }
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
